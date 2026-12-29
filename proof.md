@@ -2,16 +2,16 @@ If you want to verify that my Direct Install is safe rather than malware, here i
 
 ## Instructions:
 1. Choose an online IPA signer:
-	- https://sign.ipasign.cc/
 	- https://sideloading.net/signer/
+	- https://sign.ipasign.cc/
 	- https://signer.apptesters.org/
 	- https://iosboom.com/signer
 	- https://sign.arcticsign.app/
 	- https://swiftsign.dev/pages/signer
 
-2. Download the official unsigned Delta .ipa file from https://deltaexploits.dev/ or https://deltaexploits.gg/ and import it into the signer.
+3. Download the official unsigned Delta .ipa file from https://deltaexploits.dev/ or https://deltaexploits.gg/ and import it into the signer.
 
-3. Upload a .p12 file along with its matching .mobileprovision file, then enter the .p12 password.
+4. Upload a .p12 file along with its matching .mobileprovision file, then enter the .p12 password.
 > You can get certificates from Khoindvn's Discord at https://discord.com/invite/cQjuP9TEp3 or from NexSideloading at https://sideloading.net/certificates/
 
 4. Start the signing process and download your newly signed .ipa file once it finishes.
