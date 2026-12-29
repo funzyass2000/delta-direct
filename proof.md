@@ -2,8 +2,8 @@ If you want to verify that my Direct Install is safe rather than malware, here i
 
 ## Instructions:
 1. Choose an online IPA signer:
-	- https://sideloading.net/signer/
 	- https://sign.ipasign.cc/
+	- https://sideloading.net/signer/
 	- https://signer.apptesters.org/
 	- https://iosboom.com/signer
 	- https://sign.arcticsign.app/
