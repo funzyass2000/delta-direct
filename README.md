@@ -1,2 +1,2 @@
 # delta-direct
-direct install delta
+a direct install for delta I made
