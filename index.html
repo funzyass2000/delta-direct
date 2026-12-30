@@ -1,164 +1,345 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Install Delta</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f2f2f7;
-      color: #1c1c1e;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 1.5rem 0;
-    }
-    .card {
-      background: #ffffff;
-      padding: 2.25rem 1.75rem;
-      border-radius: 20px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      text-align: center;
-      max-width: 420px;
-      width: 90%;
-    }
-    h1 {
-      margin: 0 0 0.25rem;
-      font-size: 1.6rem;
-    }
-    .version {
-      margin: 0 0 1.5rem;
-      color: #8e8e93;
-      font-size: 0.95rem;
-    }
-    .install-btn {
-      display: inline-block;
-      background-color: #007aff;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.05rem;
-      padding: 0.85rem 2.25rem;
-      border-radius: 999px;
-      transition: background-color 0.2s;
-    }
-    .install-btn:active {
-      background-color: #005bb5;
-    }
-    .section {
-      margin-top: 1.75rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid #e5e5ea;
-      text-align: left;
-    }
-    .section h2 {
-      font-size: 1rem;
-      margin: 0 0 0.75rem;
-      color: #1c1c1e;
-    }
-    .section ol {
-      margin: 0;
-      padding-left: 1.25rem;
-      font-size: 0.88rem;
-      color: #3a3a3c;
-      line-height: 1.5;
-    }
-    .section li {
-      margin-bottom: 0.6rem;
-    }
-    .section li:last-child {
-      margin-bottom: 0;
-    }
-    .error-item {
-      background-color: #f9f9fb;
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
-      margin-bottom: 0.75rem;
-      font-size: 0.85rem;
-      line-height: 1.45;
-      color: #3a3a3c;
-    }
-    .error-item:last-child {
-      margin-bottom: 0;
-    }
-    .error-title {
-      font-weight: 600;
-      color: #d70015;
-      margin-bottom: 0.25rem;
-      display: block;
-    }
-    .note {
-      margin-top: 1.25rem;
-      font-size: 0.78rem;
-      color: #8e8e93;
-    }
-    footer {
-      margin-top: 1rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid #e5e5ea;
-      font-size: 0.78rem;
-      color: #8e8e93;
-      word-break: break-all;
-    }
-    footer a {
-      color: #007aff;
-      text-decoration: none;
-    }
-    footer a:hover {
-      text-decoration: underline;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101012">
+    <title>Install Delta</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, Helvetica, Arial, sans-serif;
+            background: #101012;
+            color: #f5f5f7;
+            min-height: 100vh;
+            margin: 0;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 750;
+            letter-spacing: -0.8px;
+        }
+
+        .header-link {
+            color: #b0b0b5;
+            text-decoration: none;
+            border: 1px solid #353539;
+            border-radius: 30px;
+            padding: 10px 19px;
+            font-size: 14px;
+        }
+
+        .header-link:hover {
+            background: #202024;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 1000px;
+            background: #171719;
+            border: 1px solid #303034;
+            border-radius: 26px;
+            padding: 55px 48px;
+        }
+
+        .eyebrow {
+            color: #99999f;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(34px, 5vw, 48px);
+            letter-spacing: -2px;
+            margin: 0 0 16px;
+        }
+
+        .description {
+            color: #aaaab0;
+            font-size: 19px;
+            line-height: 1.6;
+            margin: 0 0 35px;
+        }
+
+        .description a {
+            color: #f5f5f7;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .status {
+            background: #1e1e22;
+            border: 1px solid #343439;
+            border-radius: 17px;
+            padding: 25px 30px;
+            margin-bottom: 35px;
+        }
+
+        .status-label {
+            color: #99999f;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .status-title {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .status-message {
+            color: #b5b5bb;
+            margin-top: 15px;
+            font-size: 17px;
+        }
+
+        .available {
+            float: right;
+            background: #19372a;
+            color: #7ce0a6;
+            border: 1px solid #285a40;
+            border-radius: 30px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .install-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .install-btn {
+            display: inline-block;
+            background: #f5f5f7;
+            color: #151518;
+            padding: 18px 36px;
+            border-radius: 14px;
+            font-size: 19px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .install-btn:hover {
+            background: #dcdce2;
+        }
+
+        .version {
+            color: #a5a5ab;
+            font-size: 17px;
+        }
+
+        .note {
+            border-top: 1px solid #303034;
+            margin-top: 35px;
+            padding-top: 25px;
+            color: #929298;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 30px;
+            background: #1b1b1e;
+            border: 1px solid #303034;
+            border-radius: 16px;
+        }
+
+        .section h2 {
+            font-size: 21px;
+            margin: 0 0 20px;
+        }
+
+        .section ol {
+            color: #b5b5bb;
+            padding-left: 22px;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .section li {
+            margin-bottom: 12px;
+        }
+
+        .error-item {
+            background: #222226;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            color: #b5b5bb;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .error-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .error-title {
+            display: block;
+            color: #f08089;
+            font-weight: 650;
+            margin-bottom: 4px;
+        }
+
+        footer {
+            width: 100%;
+            max-width: 1000px;
+            border-top: 1px solid #303034;
+            margin-top: 55px;
+            padding: 25px 0;
+            text-align: center;
+            color: #929298;
+            font-size: 15px;
+        }
+
+        footer a {
+            color: #b5b5bb;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            header {
+                margin-bottom: 25px;
+            }
+
+            .card {
+                padding: 32px 23px;
+                border-radius: 19px;
+            }
+
+            .description {
+                font-size: 16px;
+            }
+
+            .status {
+                padding: 20px;
+            }
+
+            .available {
+                float: none;
+                display: inline-block;
+                margin-bottom: 12px;
+            }
+
+            .install-row {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .install-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section {
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+    <header>
+        <div class="logo">Delta</div>
+        <a class="header-link" href="#installation">
+            Direct Install
+        </a>
+    </header>
 
-  <div class="card">
-    <h1>Delta</h1>
-    <p class="version">Version 2.750.2040</p>
-    
-    <a class="install-btn" href="itms-services://?action=download-manifest&url=https://funzyass2000.github.io/delta-direct/manifest.plist">
-      Direct Install
-    </a>
+    <main class="card">
+        <div class="eyebrow">IOS DIRECT INSTALL</div>
 
-    <div class="section">
-      <h2>Installation Instructions</h2>
-      <ol>
-        <li>Delete <strong>Delta</strong> if you already have it installed. Make sure any <strong>VPNs</strong> you have installed are off.</li>
-        <li>Press <strong>Direct Install</strong> and tap <strong>Open</strong> on the iTunes pop-up, then tap <strong>Install</strong> when prompted.</li>
-        <li>Go to <strong>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; Enterprise Apps</strong> and tap <strong>Trust</strong>.</li>
-        <li>Restart your phone if necessary, and you will be able to use Delta.</li>
-      </ol>
-    </div>
+        <h1>Install Delta</h1>
 
-    <div class="section">
-      <h2>Troubleshooting &amp; Common Errors</h2>
+        <p class="description">
+            Download Delta directly to your iOS device.
+        </p>
 
-      <div class="error-item">
-        <span class="error-title">"Integrity Could Not Be Verified"</span>
-        The direct certificate is revoked - wait for a certificate update or sideload the IPA manually via Ksign or Esign.
-      </div>
+        <div class="install-row" id="installation">
+            <a class="install-btn"
+               href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Ffunzyass2000.github.io%2Fdelta-direct%2Fmanifest.plist">
+                Direct Install - 2.750.2040
+            </a>
+        </div>
 
-      <div class="error-item">
-        <span class="error-title">Crashing</span>
-        If the app crashes (closes immediately) or says it is no longer available, the signing certificate has expired or been revoked. Delete Delta, then sideload the IPA manually.
-      </div>
-      
-      <div class="error-item">
-        <span class="error-title">No 'Install' popup</span>
-        Turn off your Wi-Fi and use mobile/cellular data. If it still does not appear, you will either have to sideload manually or use a VPN.
-      </div>
-    </div>
+        <div class="note">
+            If tapping Direct Install does nothing, open this page in
+            <strong>Safari</strong>.
+        </div>
 
-    <div class="note">
-      Note: Open this page in <strong>Safari</strong> for the install prompt to appear.
-    </div>
+        <div class="section">
+            <h2>Installation Instructions</h2>
+
+            <ol>
+                <li>Delete <strong>Delta</strong> if you already have it installed. Make sure any <strong>VPNs</strong> you have installed are off.</li>
+                <li>Press <strong>Direct Install</strong> and tap <strong>Open</strong> on the iTunes pop-up, then tap <strong>Install</strong> when prompted.</li>
+                <li>Go to <strong>Settings → General → VPN &amp; Device Management → Enterprise Apps</strong> and tap <strong>Trust</strong>.</li>
+                <li>Restart your phone if necessary, and you will be able to use Delta.</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>Troubleshooting &amp; Common Errors</h2>
+
+            <div class="error-item">
+                <span class="error-title">
+                    "Integrity Could Not Be Verified"
+                </span>
+                The direct certificate is revoked - wait for a certificate update or sideload the IPA manually via Ksign or Esign.
+            </div>
+
+            <div class="error-item">
+                <span class="error-title">Crashing</span>
+                If the app crashes (closes immediately) or says it is no longer available, the signing certificate has expired or been revoked. Delete Delta, then sideload the IPA manually.
+            </div>
+
+            <div class="error-item">
+                <span class="error-title">No 'Install' popup</span>
+                Turn off your Wi-Fi and use mobile/cellular data. If it still does not appear, you will either have to sideload manually or use a VPN.
+            </div>
+        </div>
+    </main>
 
     <footer>
-      <a href="https://github.com/funzyass2000/delta-direct" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="https://github.com/funzyass2000/delta-direct"
+           target="_blank" rel="noopener noreferrer">
+            Source
+        </a>
     </footer>
-  </div>
-
 </body>
 </html>
